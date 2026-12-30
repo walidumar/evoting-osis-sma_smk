@@ -27,11 +27,15 @@ app.use(helmet({
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"],
-      scriptSrc: ["'self'", "https://cdn.tailwindcss.com", "https://cdnjs.cloudflare.com"],
+      // Semua halaman memakai <script> inline dan onclick, jadi keduanya harus diizinkan.
+      scriptSrc: ["'self'", "'unsafe-inline'", "https://cdn.tailwindcss.com", "https://cdnjs.cloudflare.com"],
+      scriptSrcAttr: ["'unsafe-inline'"],
       styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
       fontSrc: ["'self'", "https://fonts.gstatic.com"],
       imgSrc: ["'self'", "data:", "blob:"],
       connectSrc: ["'self'"],
+      // Paksa HTTPS hanya di production. Di lab HTTP, ini membuat file JS gagal dimuat.
+      upgradeInsecureRequests: IS_PRODUCTION ? [] : null,
     },
   },
 }));
